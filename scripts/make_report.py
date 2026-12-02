@@ -46,7 +46,7 @@ for imgsz in SIZES:
     bars(axs[0], "AP50", imgsz, "AP@0.5")
     bars(axs[1], "AP50_95", imgsz, "AP@0.5:0.95")
     bars(axs[2], "recall@0.25", imgsz, "Recall (conf ≥ 0.25, IoU 0.5)")
-    fig.suptitle(f"Zero-shot person detection on SoccerNet Tracking test, image size {imgsz}", x=0.01, ha="left", fontsize=13)
+    fig.suptitle(f"COCO-pretrained person detection (no fine-tuning) on SoccerNet Tracking test, image size {imgsz}", x=0.01, ha="left", fontsize=13)
     fig.tight_layout()
     fig.savefig(out / f"fig1_accuracy_{imgsz}.png")
     plt.close(fig)
@@ -83,7 +83,7 @@ for m in MODELS:
                    edgecolor=COLOR[m], linewidth=2)
     ax.annotate(LABEL[m], pts[-1], xytext=(7, 0), textcoords="offset points", va="center", fontsize=9, color=INK)
 ax.yaxis.set_major_formatter(lambda v, _: f"{v*100:.1f}%")
-ax.set_xlabel("Latency per frame (ms, incl. pre/post-processing)")
+ax.set_xlabel("Latency per frame (ms, median of 3 rounds × 200 frames, excl. disk I/O)")
 ax.set_ylabel("AP@0.5")
 ax.set_title("Accuracy vs speed (hollow = 640 px, filled = 1280 px)", loc="left", fontsize=12)
 fig.tight_layout()
@@ -94,13 +94,14 @@ plt.close(fig)
 lines = []
 for s in SIZES:
     lines += [f"### Image size {s}", "",
-              "| Model | Params (M) | AP50 | AP75 | AP50-95 | Precision | Recall | F1 | FP / frame | ms / frame |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
+              "| Model | Params (M) | AP50 | AP75 | AP50-95 | Precision | Precision excl. unlabelled | Recall | F1 | FP / frame | FP with no labelled person | ms / frame |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in MODELS:
         r = get[(m, s)]
         lines.append(f"| {LABEL[m]} | {r['params_M']} | {r['AP50']*100:.1f} | {r['AP75']*100:.1f} | {r['AP50_95']*100:.1f} | "
-                     f"{r['precision@0.25']*100:.1f} | {r['recall@0.25']*100:.1f} | {r['F1@0.25']*100:.1f} | "
-                     f"{r['FP_per_frame@0.25']} | {r['ms_per_frame']} |")
+                     f"{r['precision@0.25']*100:.1f} | {r['precision_excl_unlabelled@0.25']*100:.1f} | "
+                     f"{r['recall@0.25']*100:.1f} | {r['F1@0.25']*100:.1f} | "
+                     f"{r['FP_per_frame@0.25']} | {r['FP_unlabelled_share']*100:.0f}% | {r['ms_per_frame']} |")
     lines.append("")
 s = SIZES[0]
 roles = sorted(get[(MODELS[0], s)]["recall_by_role"])

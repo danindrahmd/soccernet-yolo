@@ -1,4 +1,4 @@
-"""Zero-shot evaluation of YOLO models (COCO 'person' class) on SoccerNet Tracking GT.
+"""Evaluate COCO-pretrained YOLO models ('person' class, no fine-tuning) on SoccerNet Tracking GT.
 
 Usage: python -I evaluate.py <tracking_split_dir> <results_dir> [--step 25] [--imgsz 1280 640]
 """
@@ -27,7 +27,8 @@ def load_clip(clip: Path):
         role = roles.get(int(tid), "unknown")
         if "ball" in role:
             continue
-        role = "goalkeeper" if "goalkeeper" in role else "referee" if "referee" in role else "player"
+        role = ("goalkeeper" if "goalkeeper" in role else "referee" if "referee" in role
+                else "player" if "player" in role else "other")
         gt.setdefault(int(f), []).append((x, y, x + w, y + h, role))
     return gt
 
@@ -50,7 +51,7 @@ def evaluate(model_name, frames, imgsz):
     model.predict(frames[0][0], imgsz=imgsz, classes=[0], verbose=False)  # warm-up
     all_conf, all_tp = [], {t: [] for t in IOU_THRS}
     n_gt, times = 0, []
-    op = {"tp": 0, "fp": 0}  # operating point conf>=0.25, IoU 0.5
+    op = {"tp": 0, "fp": 0, "fp_unlabelled": 0}  # operating point conf>=0.25, IoU 0.5
     role_hit, role_tot = {}, {}
     size_hit, size_tot = {}, {}
     for img, gts in frames:
@@ -87,6 +88,10 @@ def evaluate(model_name, frames, imgsz):
                         op["tp"] += 1
                     else:
                         op["fp"] += 1
+                        # no overlap (IoU < 0.1) with any labelled person: most likely an unlabelled
+                        # person (steward, spectator, staff) rather than a wrong box on a player
+                        if not len(gb) or iou[i].max() < 0.1:
+                            op["fp_unlabelled"] += 1
                 for j, g in enumerate(gts):
                     h = g[3] - g[1]
                     sz = "small (<50px)" if h < 50 else "medium (50-100px)" if h < 100 else "large (>100px)"
@@ -107,6 +112,8 @@ def evaluate(model_name, frames, imgsz):
         "precision@0.25": round(p, 4), "recall@0.25": round(rc, 4),
         "F1@0.25": round(2 * p * rc / max(p + rc, 1e-9), 4),
         "FP_per_frame@0.25": round(op["fp"] / len(frames), 2),
+        "FP_unlabelled_share": round(op["fp_unlabelled"] / max(op["fp"], 1), 4),
+        "precision_excl_unlabelled@0.25": round(op["tp"] / max(op["tp"] + op["fp"] - op["fp_unlabelled"], 1), 4),
         "ms_per_frame": round(1000 * float(np.median(times)), 1),
         "recall_by_role": {k: round(role_hit[k] / role_tot[k], 4) for k in role_tot},
         "recall_by_size": {k: round(size_hit[k] / size_tot[k], 4) for k in size_tot},

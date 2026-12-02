@@ -10,11 +10,14 @@
     "recall@0.25": 0.8836,
     "F1@0.25": 0.8666,
     "FP_per_frame@0.25": 2.25,
-    "ms_per_frame": 45.0,
+    "FP_unlabelled_share": 0.6024,
+    "precision_excl_unlabelled@0.25": 0.9345,
+    "ms_per_frame": 28.4,
     "recall_by_role": {
-      "player": 0.8889,
+      "player": 0.8888,
       "referee": 0.8388,
-      "goalkeeper": 0.8615
+      "goalkeeper": 0.8615,
+      "other": 0.9231
     },
     "recall_by_size": {
       "large (>100px)": 0.9228,
@@ -28,7 +31,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      31.0,
+      27.8,
+      28.4
+    ]
   },
   {
     "model": "yolov10s",
@@ -41,11 +49,14 @@
     "recall@0.25": 0.8903,
     "F1@0.25": 0.8688,
     "FP_per_frame@0.25": 2.3,
-    "ms_per_frame": 42.2,
+    "FP_unlabelled_share": 0.5674,
+    "precision_excl_unlabelled@0.25": 0.9282,
+    "ms_per_frame": 25.1,
     "recall_by_role": {
-      "player": 0.8953,
+      "player": 0.8951,
       "referee": 0.841,
-      "goalkeeper": 0.8833
+      "goalkeeper": 0.8833,
+      "other": 0.9808
     },
     "recall_by_size": {
       "large (>100px)": 0.9248,
@@ -59,7 +70,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      31.6,
+      24.8,
+      25.1
+    ]
   },
   {
     "model": "yolo11s",
@@ -72,11 +88,14 @@
     "recall@0.25": 0.8943,
     "F1@0.25": 0.8626,
     "FP_per_frame@0.25": 2.59,
-    "ms_per_frame": 39.8,
+    "FP_unlabelled_share": 0.6243,
+    "precision_excl_unlabelled@0.25": 0.93,
+    "ms_per_frame": 28.5,
     "recall_by_role": {
-      "player": 0.8995,
+      "player": 0.8992,
       "referee": 0.8405,
-      "goalkeeper": 0.8936
+      "goalkeeper": 0.8936,
+      "other": 0.9808
     },
     "recall_by_size": {
       "large (>100px)": 0.9285,
@@ -90,7 +109,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      32.5,
+      28.5,
+      22.3
+    ]
   },
   {
     "model": "yolo12s",
@@ -103,11 +127,14 @@
     "recall@0.25": 0.8972,
     "F1@0.25": 0.8661,
     "FP_per_frame@0.25": 2.53,
-    "ms_per_frame": 60.2,
+    "FP_unlabelled_share": 0.6579,
+    "precision_excl_unlabelled@0.25": 0.9376,
+    "ms_per_frame": 35.8,
     "recall_by_role": {
-      "player": 0.9014,
+      "player": 0.9012,
       "referee": 0.8533,
-      "goalkeeper": 0.8974
+      "goalkeeper": 0.8974,
+      "other": 0.9615
     },
     "recall_by_size": {
       "large (>100px)": 0.932,
@@ -121,7 +148,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      36.0,
+      35.8,
+      35.4
+    ]
   },
   {
     "model": "yolo26s",
@@ -134,11 +166,14 @@
     "recall@0.25": 0.9029,
     "F1@0.25": 0.8764,
     "FP_per_frame@0.25": 2.28,
-    "ms_per_frame": 42.0,
+    "FP_unlabelled_share": 0.5926,
+    "precision_excl_unlabelled@0.25": 0.9337,
+    "ms_per_frame": 30.1,
     "recall_by_role": {
-      "player": 0.9067,
+      "player": 0.9064,
       "referee": 0.8621,
-      "goalkeeper": 0.9051
+      "goalkeeper": 0.9051,
+      "other": 1.0
     },
     "recall_by_size": {
       "large (>100px)": 0.9341,
@@ -152,7 +187,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      30.4,
+      30.1,
+      25.5
+    ]
   },
   {
     "model": "yolov9s",
@@ -165,11 +205,14 @@
     "recall@0.25": 0.8264,
     "F1@0.25": 0.862,
     "FP_per_frame@0.25": 1.31,
-    "ms_per_frame": 32.0,
+    "FP_unlabelled_share": 0.3249,
+    "precision_excl_unlabelled@0.25": 0.9309,
+    "ms_per_frame": 18.9,
     "recall_by_role": {
       "player": 0.8381,
       "referee": 0.7376,
-      "goalkeeper": 0.75
+      "goalkeeper": 0.75,
+      "other": 0.8269
     },
     "recall_by_size": {
       "large (>100px)": 0.8862,
@@ -183,7 +226,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      18.9,
+      18.9,
+      19.2
+    ]
   },
   {
     "model": "yolov10s",
@@ -196,11 +244,14 @@
     "recall@0.25": 0.8131,
     "F1@0.25": 0.8563,
     "FP_per_frame@0.25": 1.24,
-    "ms_per_frame": 23.6,
+    "FP_unlabelled_share": 0.2962,
+    "precision_excl_unlabelled@0.25": 0.9307,
+    "ms_per_frame": 15.2,
     "recall_by_role": {
       "player": 0.8287,
       "referee": 0.7104,
-      "goalkeeper": 0.6744
+      "goalkeeper": 0.6744,
+      "other": 0.8462
     },
     "recall_by_size": {
       "large (>100px)": 0.8766,
@@ -214,7 +265,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      15.2,
+      15.1,
+      15.2
+    ]
   },
   {
     "model": "yolo11s",
@@ -227,11 +283,14 @@
     "recall@0.25": 0.8502,
     "F1@0.25": 0.8701,
     "FP_per_frame@0.25": 1.5,
-    "ms_per_frame": 23.4,
+    "FP_unlabelled_share": 0.34,
+    "precision_excl_unlabelled@0.25": 0.9253,
+    "ms_per_frame": 14.9,
     "recall_by_role": {
-      "player": 0.8615,
+      "player": 0.8614,
       "referee": 0.7493,
-      "goalkeeper": 0.8128
+      "goalkeeper": 0.8128,
+      "other": 0.9038
     },
     "recall_by_size": {
       "large (>100px)": 0.9025,
@@ -245,7 +304,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      14.9,
+      14.9,
+      14.9
+    ]
   },
   {
     "model": "yolo12s",
@@ -258,11 +322,14 @@
     "recall@0.25": 0.8227,
     "F1@0.25": 0.8662,
     "FP_per_frame@0.25": 1.11,
-    "ms_per_frame": 27.5,
+    "FP_unlabelled_share": 0.3433,
+    "precision_excl_unlabelled@0.25": 0.9421,
+    "ms_per_frame": 18.9,
     "recall_by_role": {
       "player": 0.8369,
       "referee": 0.7015,
-      "goalkeeper": 0.7628
+      "goalkeeper": 0.7628,
+      "other": 0.8462
     },
     "recall_by_size": {
       "large (>100px)": 0.8886,
@@ -276,7 +343,12 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      18.9,
+      18.9,
+      18.9
+    ]
   },
   {
     "model": "yolo26s",
@@ -289,11 +361,14 @@
     "recall@0.25": 0.8548,
     "F1@0.25": 0.8803,
     "FP_per_frame@0.25": 1.26,
-    "ms_per_frame": 23.9,
+    "FP_unlabelled_share": 0.3333,
+    "precision_excl_unlabelled@0.25": 0.9363,
+    "ms_per_frame": 15.4,
     "recall_by_role": {
-      "player": 0.8682,
+      "player": 0.8683,
       "referee": 0.7382,
-      "goalkeeper": 0.8026
+      "goalkeeper": 0.8026,
+      "other": 0.8462
     },
     "recall_by_size": {
       "large (>100px)": 0.9079,
@@ -307,6 +382,11 @@
     },
     "n_frames": 1470,
     "n_gt": 21268,
-    "device": "AMD Radeon RX 7600"
+    "device": "AMD Radeon RX 7600",
+    "ms_per_frame_rounds": [
+      15.4,
+      15.4,
+      15.4
+    ]
   }
 ]
