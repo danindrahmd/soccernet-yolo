@@ -1,6 +1,6 @@
 """Zero-shot evaluation of YOLO models (COCO 'person' class) on SoccerNet Tracking GT.
 
-Usage: python -I evaluate.py <tracking_split_dir> <results_dir> [--step 75] [--imgsz 1280 640]
+Usage: python -I evaluate.py <tracking_split_dir> <results_dir> [--step 25] [--imgsz 1280 640]
 """
 import argparse, configparser, json, time
 from pathlib import Path
@@ -107,10 +107,11 @@ def evaluate(model_name, frames, imgsz):
         "precision@0.25": round(p, 4), "recall@0.25": round(rc, 4),
         "F1@0.25": round(2 * p * rc / max(p + rc, 1e-9), 4),
         "FP_per_frame@0.25": round(op["fp"] / len(frames), 2),
-        "ms_per_frame_cpu": round(1000 * float(np.median(times)), 1),
+        "ms_per_frame": round(1000 * float(np.median(times)), 1),
         "recall_by_role": {k: round(role_hit[k] / role_tot[k], 4) for k in role_tot},
         "recall_by_size": {k: round(size_hit[k] / size_tot[k], 4) for k in size_tot},
         "gt_by_size": size_tot, "n_frames": len(frames), "n_gt": n_gt,
+        "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
     }
 
 
@@ -118,7 +119,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("split_dir", type=Path)
     ap.add_argument("out_dir", type=Path)
-    ap.add_argument("--step", type=int, default=75)
+    ap.add_argument("--step", type=int, default=25)
     ap.add_argument("--imgsz", type=int, nargs="+", default=[1280, 640])
     a = ap.parse_args()
     frames = []
